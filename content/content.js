@@ -19,7 +19,7 @@ window.SITE_CONTENT = {
 
   /* ---- Cloudinary ---- */
   // Create a free account at cloudinary.com, then put your cloud name here.
-  CLOUDINARY_CLOUD_NAME: "YOUR_CLOUD_NAME",
+  CLOUDINARY_CLOUD_NAME: "anbxu3ks",
 
   /* ---- Contact form ---- */
   // Create a free form at formspree.io, then paste the endpoint here, e.g.
@@ -185,42 +185,60 @@ window.SITE_CONTENT = {
     }
   ],
 
-  /* ---- Gallery ---- */
+  /* ---- Gallery ----
+     Each album's `images` list accepts either a plain image ref string,
+     or a { src, alt } object when a photo needs its own caption/alt text
+     instead of the album's default `alt`.
+  ---- */
   gallery: [
     {
       title: "Sunday worship",
-      cover: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&q=80&w=900",
+      cover: "cld:sundayw_1_ag6xg2",
       alt: "Congregation in worship",
       images: [
-        "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&q=80&w=1400",
-        "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?auto=format&q=80&w=1400"
+        { src: "cld:sundayw_1_ag6xg2", alt: "Morning worship" },
+        { src: "cld:sundayw_2_e6vj0t", alt: "Evening worship" },
+        { src: "cld:sunday_5_a8mv5u", alt: "Sunday worship" }
       ]
     },
     {
       title: "Evening outreach",
-      cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&q=80&w=900",
+      cover: "cld:eveningo_1_u9lpeg",
       alt: "Ministering in song",
       images: [
-        "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&q=80&w=1400",
-        "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&q=80&w=1400"
+        { src: "cld:eveningo_1_u9lpeg", alt: "Outreach" },
+        { src: "cld:eveningo_2_ow9kxl", alt: "Outreach" },
+        { src: "cld:eveningo_3_pudati", alt: "Outreach" },
+        { src: "cld:eveningo_4_run9c3", alt: "Outreach" },
+        { src: "cld:eveningo_5_d4zzpg", alt: "Outreach" },
+        { src: "cld:eveningo_6_cugpaj", alt: "Outreach" },
+        { src: "cld:eveningo_7_zboypc", alt: "Outreach" }
       ]
     },
     {
       title: "Conference moments",
-      cover: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&q=80&w=900",
+      cover: "cld:conference_1_ygvds8",
       alt: "Open Bible during study",
       images: [
-        "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&q=80&w=1400",
-        "https://images.unsplash.com/photo-1490122417551-6ee9691429d0?auto=format&q=80&w=1400"
+        { src: "cld:conference_1_ygvds8", alt: "Conference" },
+        { src: "cld:conference_2_pib9do", alt: "Conference" },
+        { src: "cld:conference_3_oncduh", alt: "Conference" },
+        { src: "cld:conference_4_jqmxap", alt: "Conference" },
+        { src: "cld:conference_5_qjs9da", alt: "Conference" },
+        { src: "cld:conference_6_pukawy", alt: "Conference" },
+        { src: "cld:conference_7_ud2umo", alt: "Conference" },
+        { src: "cld:conference_8_abqvar", alt: "Conference" }
       ]
     },
     {
       title: "Prayer gatherings",
-      cover: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?auto=format&q=80&w=900",
+      cover: "cld:prayerg_1_oisl8c",
       alt: "Hands lifted in prayer",
       images: [
-        "https://images.unsplash.com/photo-1508963493744-76fce69379c0?auto=format&q=80&w=1400",
-        "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&q=80&w=1400"
+        { src: "cld:prayerg_1_oisl8c", alt: "Prayer gathering" },
+        { src: "cld:prayerg_2_yr3fek", alt: "Prayer gathering" },
+        { src: "cld:prayerg_3_h9mz2o", alt: "Prayer gathering" },
+        { src: "cld:prayerg_4_rbk6lv", alt: "Prayer gathering" }
       ]
     }
   ],
