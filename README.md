@@ -3,8 +3,7 @@
 A fast, dependency-free static website. No build step, no framework, no loader
 screens — just HTML, one CSS file, and vanilla JavaScript.
 
-```
-pastor-ezuka/
+```pastor-ezuka/
 ├── index.html            ← page structure (rarely touched)
 ├── css/styles.css        ← all styling, design tokens at the top
 ├── js/main.js            ← rendering & interactions (never touched for updates)
@@ -115,4 +114,3 @@ Then point his domain (e.g. `pastorezuka.org`) at the host.
 - Accessible: keyboard-navigable lightbox and menu, focus states,
   `prefers-reduced-motion` respected, semantic HTML.
 - Rounded SVG favicon (crisp at every size).
-# pastor-chukwuemeka
