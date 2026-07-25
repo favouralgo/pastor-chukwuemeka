@@ -51,11 +51,16 @@ window.SITE_CONTENT = {
   ---- */
   SERMONS_SHEET_CSV_URL: "",
 
-  /* ---- Hero & about photos (replace with his real photos) ---- */
+  /* ---- Hero & about photos ---- */
   photos: {
-    hero:   "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&q=80&w=900",
-    about1: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&q=80&w=700",
-    about2: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&q=80&w=700",
+    hero:   "assets/pst_ezuka.jpeg",
+    about1: "assets/pst_ezuka2.png",
+    about2: "assets/pst_ezuka3.png",
+    // Small round mark in the navbar/footer, and the source photo the
+    // browser-tab favicon is auto-cropped from. Defaults to the hero photo;
+    // point it at a different image if a tighter head-and-shoulders crop
+    // looks better at small sizes.
+    logo: "assets/pst_ezuka.jpeg",
     preachingSince: "2004"
   },
 
@@ -65,40 +70,40 @@ window.SITE_CONTENT = {
   ---- */
   sermons: [
     {
-      title: "The Fire That Never Goes Out",
-      date: "2026-07-19",
-      scripture: "Leviticus 6:13",
-      duration: "58 min",
-      series: "Altars of Devotion",
-      link: "https://example.com/sermons/fire-that-never-goes-out.mp3"
-    },
-    {
-      title: "Men Who Turned the World Upside Down",
-      date: "2026-07-12",
-      scripture: "Acts 17:6",
-      duration: "1 hr 04 min",
-      series: "The Acts Pattern",
-      link: "https://example.com/sermons/world-upside-down.mp3"
-    },
-    {
-      title: "Grace for the Journey",
-      date: "2026-07-05",
-      scripture: "2 Corinthians 12:9",
+      title: "Biblical Giving",
+      date: "2026-07-22",
+      scripture: "2 Corinthias 3:18",
       duration: "47 min",
-      series: "Sunday Service",
-      link: "https://example.com/sermons/grace-for-the-journey.mp3"
+      series: "Fellowship Service",
+      link: "https://www.youtube.com/live/J6JIKm6Ddk8?si=B_w6OvsqzS4vl8PB"
     },
     {
-      title: "Praying Through: The Ministry of Travail",
-      date: "2026-06-28",
-      scripture: "Galatians 4:19",
-      duration: "1 hr 12 min",
-      series: "School of Prayer",
-      link: "https://example.com/sermons/praying-through.mp3"
+      title: "The God Class",
+      date: "2026-06-15",
+      scripture: "Genesis 1:25",
+      duration: "2 hr 25 mins",
+      series: "Sunday Service",
+      link: "https://www.youtube.com/live/6mKzvDkmLD4?si=zoZGL-_-jF4E0eAN"
+    },
+    {
+      title: "Such As I Have",
+      date: "2026-07-05",
+      scripture: "John 5:33",
+      duration: "1hr 58 mins",
+      series: "Birthday Celebration Ceremony",
+      link: "https://www.youtube.com/live/SaicwYuYEEg?si=p-FlYSVYhTuw5mAw"
+    },
+    {
+      title: "God's Family",
+      date: "2026-06-12",
+      scripture: "Luke 22:31-32",
+      duration: "41 mins",
+      series: "Sunday Service",
+      link: "https://www.youtube.com/watch?v=OKQdl-nebBI"
     }
   ],
 
-  /* ---- News (category: "ministry" or "education") ----
+  /* ---- News (category: "announcement" or "ministerial") ----
      Used only while NEWS_SHEET_CSV_URL above is blank, or if the sheet is
      unreachable. Once the sheet is set up, its rows replace this list.
 
@@ -114,54 +119,67 @@ window.SITE_CONTENT = {
   ---- */
   news: [
     {
-      category: "ministry",
-      title: "August Revival Nights announced",
+      category: "announcement",
+      title: "Pastoral Birthday Celebration & PhD Convocation Thanksgiving",
+      date: "2026-07-26",
+      excerpt: "Join Shekinah Assembly, Nnewi, this Sunday as we honour Daddy's PhD convocation and birthday in a service of thanksgiving.",
+      image: "assets/ministerial_news_1.jpeg",
+      body: [
+        "This Sunday, 26th July, Shekinah Assembly International Churches, Nnewi, joins in honouring and celebrating our Daddy, Rev. Dr. Chukwuemeka Samuel Ezuka, on the joint occasion of his PhD convocation and birthday — a Pastoral Birthday Celebration and Honour Service themed \"Behold, I Will Do a New Thing\" (Isaiah 43:19).",
+        "It has pleased the Lord that His servant, who has spent himself blessing this house, will himself be blessed as the church gathers in fellowship, gratitude and thanksgiving for the grace so evident upon his life and ministry.",
+        "The service holds by 6:30am at #61 Old Onitsha Road, Ibeto Junction, by Teaching Hospital, Nnewi. All are warmly welcome to come and partake in the new thing the Lord is set to do."
+      ],
+      link: ""
+    },
+    {
+      category: "announcement",
+      title: "Happy birthday, Rev. Dr. Chukwuemeka Samuel Ezuka!",
       date: "2026-07-15",
-      excerpt: "Three evenings of prayer and the Word in Enugu, August 14–16. Doors open 5pm daily; attendance is free.",
-      image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&q=80&w=700",
+      excerpt: "Pastor Ezuka joyfully marked another year of grace, glad to share the day with the Shekinah Assembly family and in prayer for the year ahead.",
+      image: "assets/ministerial_news_birthday.jpg",
       body: [
-        "The August Revival Nights will hold across three evenings in Enugu, August 14–16, as a dedicated season of prayer and the ministry of the Word.",
-        "Doors open 5pm daily, with the service beginning shortly after. Attendance is completely free, and all are welcome — come expectant for a fresh encounter with God.",
-        "Volunteers are needed for ushering, prayer teams and hospitality. Anyone interested in serving during the nights should reach out through the contact section of this site."
+        "On the 15th of July, Rev. Dr. Chukwuemeka Samuel Ezuka joyfully welcomed another year of grace, glad to share the day with the Shekinah Assembly family, who celebrated him as father, leader, mentor and teacher.",
+        "In the quiet of the day, he turned his own heart toward heaven — giving thanks for the Lord's faithfulness across the years, and asking for fresh grace to carry the mantle placed on his life.",
+        "His prayer for the new year: greater wisdom to shepherd the flock, strength to keep pace with the demands of ministry, and a heart that remains soft and yielded to the Spirit — that in all things, God alone would be glorified."
       ],
       link: ""
     },
     {
-      category: "ministry",
-      title: "Campus outreach reaches three universities",
-      date: "2026-06-30",
-      excerpt: "The team ministered at UNN, ESUT and IMT this June, with hundreds of students responding to the Gospel.",
-      image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&q=80&w=700",
+      category: "ministerial",
+      title: "Pastor Ezuka conferred with his PhD at UNN's 55th Convocation",
+      date: "2026-07-25",
+      excerpt: "Rev. Dr. Chukwuemeka Samuel Ezuka was honoured as a participating celebrant at the University of Nigeria's 55th Convocation Ceremony.",
+      image: "assets/ministerial_news_phd.jpg",
       body: [
-        "This June, the ministry team carried the Gospel to three campuses — the University of Nigeria Nsukka (UNN), Enugu State University of Science and Technology (ESUT), and the Institute of Management and Technology (IMT).",
-        "Hundreds of students responded to the message of salvation across the outreaches, with many more staying behind for prayer and counsel.",
-        "Follow-up fellowship groups have since been set up on each campus to help new believers grow in the faith."
+        "Pastor Ezuka was conferred with his PhD as a participating celebrant at the 55th Convocation Ceremony of the University of Nigeria, held from Wednesday 22nd to Saturday 25th July 2026 at the Margaret Ekpo Convocation Hall.",
+        "The moment crowns years of diligent study carried alongside his labour in ministry — a testimony that grace is sufficient for every calling the Lord lays on a life, academic and spiritual alike.",
+        "The Shekinah Assembly family rejoices with Rev. Dr. Chukwuemeka Samuel Ezuka, PhD, giving God all the glory for this well-deserved honour, and celebrating a shepherd who has shown that excellence in learning and excellence in ministry walk hand in hand."
       ],
       link: ""
     },
     {
-      category: "education",
-      title: "Scholarship applications now open",
-      date: "2026-07-10",
-      excerpt: "Indigent students in Okigwe and Enugu can now apply for the annual education support grant. Deadline: 30 August.",
-      image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&q=80&w=700",
+      category: "ministerial",
+      title: "Nnewi Prayer Meeting — every Friday, 9pm",
+      date: "2026-07-24",
+      excerpt: "Every Friday at 9pm, the Nnewi Prayer Meeting gathers the saints to press deeper into God's presence together.",
+      image: "assets/ministerial_news_2.jpeg",
       body: [
-        "Applications are now open for this year's education support grant, aimed at indigent students in Okigwe and Enugu who are pursuing secondary or tertiary education.",
-        "The grant covers a portion of tuition and provides basic learning materials for the academic year. Selection is based on demonstrated need and academic commitment.",
-        "Interested applicants and guardians should submit their details through the contact section of this site before the deadline of 30 August."
+        "The Nnewi Prayer Meeting continues to gather the saints in fervent, united prayer, holding fast to the word: \"We go from strength to strength, each one appearing before God in Zion\" (Psalm 84:7).",
+        "Led by Rev. Chukwuemeka Samuel, the meeting holds every Friday by 9pm at #61 Old Onitsha Road, Ibeto Junction, by Teaching Hospital, Nnewi, and is also streamed live for those unable to attend in person.",
+        "Come expectant — as we gather, we grow; as we pray together, the Lord strengthens us to press further into His presence."
       ],
       link: ""
     },
     {
-      category: "education",
-      title: "Back-to-school supplies distribution",
-      date: "2026-06-20",
-      excerpt: "Over 400 pupils received books, bags and writing materials ahead of the new term.",
-      image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&q=80&w=700",
+      category: "ministerial",
+      title: "Shekinah Assembly, Enugu, celebrates Pastor Ezuka's birthday",
+      date: "2026-07-18",
+      excerpt: "The Shekinah Assembly family in Enugu gathered in joy to celebrate Pastor Ezuka's birthday with cake, gifts and heartfelt tributes.",
+      image: "assets/ministerial_news_birthceleb1.jpg",
       body: [
-        "Ahead of the new school term, over 400 pupils across local primary schools received books, bags and writing materials at no cost.",
-        "The distribution is part of an ongoing commitment to remove barriers to education for children from underserved households.",
-        "Well-wishers who would like to support future distributions can find giving details in the Giving section of this site."
+        "The Shekinah Assembly family at Enugu came together in celebration of Pastor Chukwuemeka Samuel Ezuka's birthday, honouring a shepherd whose life and labour continue to shape the church.",
+        "The gathering was filled with joy, gratitude and laughter, as members cut cake, presented gifts and shared warm tributes in appreciation of his years of faithful service.",
+        "The Enugu family joins the wider Shekinah Assembly in thanking God for the gift of his life, praying for continued strength, wisdom and grace as he goes from glory to glory."
       ],
       link: ""
     }
@@ -210,41 +228,42 @@ window.SITE_CONTENT = {
   /* ---- Giving details ---- */
   giving: [
     {
-      label: "Naira account",
+      label: "Personal Naira account",
       lines: [
-        { name: "Account number", value: "0123456789", copyable: true },
-        { name: "Account name", value: "Chukwuemeka Samuel Ezuka" },
-        { name: "Bank", value: "Access Bank" }
+        { name: "Account number", value: "0127362758", copyable: true },
+        { name: "Account name", value: "Ezuka Chukwuemeka Samuel" },
+        { name: "Bank", value: "Guaranty Trust Bank" },
+        { name: "Swift code", value: "GTBINGLA", copyable: true }
+        
       ]
     },
     {
-      label: "Dollar account",
+      label: "Shekinah Assb. Naira account",
       lines: [
-        { name: "Account number", value: "9876543210", copyable: true },
-        { name: "Account name", value: "Chukwuemeka Samuel Ezuka" },
-        { name: "Bank", value: "Access Bank" },
-        { name: "Swift code", value: "ABNGNGLA", copyable: true }
+        { name: "Account number", value: "5345777595", copyable: true },
+        { name: "Account name", value: "Shekinah Assembly Mission Nnewi" },
+        { name: "Bank", value: "Moniepoint" },
       ]
     },
     {
       label: "International",
       lines: [
-        { name: "PayPal", value: "give@example.com", copyable: true },
-        { name: "CashApp", value: "$PastorEzuka", copyable: true }
+        { name: "PayPal", value: "xxxxxxxx", copyable: true },
+        { name: "CashApp", value: "$xxxxxxx", copyable: true }
       ]
     }
   ],
 
   /* ---- Contact ---- */
   contact: {
-    email: "hello@pastorezuka.org",
-    phone: "+234 800 000 0000",
-    address: "Enugu, Nigeria",
+    email: "pastoremyandoge@gmail.com",
+    phones: ["+234 813 968 8443","/ +234 902 775 8319"],
+    address: "No 4 Ogui Rd, SUMEC Building Enugu, Nigeria",
     socials: [
       { name: "Facebook",  url: "https://www.facebook.com/chukwuemekasamuel.ezuka" },
-      { name: "YouTube",   url: "https://youtube.com/@pastorezuka" },
-      { name: "Instagram", url: "https://instagram.com/pastorezuka" },
-      { name: "Telegram",  url: "https://t.me/pastorezuka" }
+      { name: "YouTube",   url: "https://www.youtube.com/@pstchukwuemekaezuka" },
+      { name: "Instagram", url: "http://instagram.com/chukwuemekaezuka/" },
+      { name: "Telegram",  url: "https://t.me/s/Pastor_Chukwuemeka_Ezuka" }
     ]
   }
 };

@@ -103,6 +103,61 @@
   var since = $("#hero-since");
   if (since && photos.preachingSince) since.textContent = photos.preachingSince;
 
+  var logoRef = photos.logo || photos.hero;
+  if (logoRef) {
+    var logoUrl = imageUrl(logoRef, 400, 400, "fill");
+    $all(".brand-mark").forEach(function (mark) { mark.src = logoUrl; });
+    setFaviconFromPhoto(logoUrl);
+  }
+
+  /**
+   * Crops a circle out of the middle of the photo (biased slightly upward,
+   * since head-and-shoulders portraits usually have empty space below the
+   * chin) and uses it as the browser-tab favicon. Runs entirely in the
+   * browser via <canvas> — no image-editing step, no build tool. If the
+   * photo can't be drawn to canvas (e.g. a cross-origin host without CORS
+   * headers), the favicon in index.html is left as it is.
+   */
+  function setFaviconFromPhoto(src) {
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      var side = Math.min(img.naturalWidth, img.naturalHeight);
+      var sx = (img.naturalWidth - side) / 2;
+      var sy = Math.max(0, (img.naturalHeight - side) / 2 - side * 0.08);
+
+      var size = 128;
+      var canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      var ctx = canvas.getContext("2d");
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+      var dataUrl;
+      try {
+        dataUrl = canvas.toDataURL("image/png");
+      } catch (e) {
+        return; // tainted canvas (cross-origin without CORS) — keep the default favicon
+      }
+
+      ["icon", "apple-touch-icon"].forEach(function (rel) {
+        var link = document.querySelector('link[rel="' + rel + '"]');
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = rel;
+          document.head.appendChild(link);
+        }
+        link.type = "image/png";
+        link.href = dataUrl;
+      });
+    };
+    img.src = src;
+  }
+
   /* ---------- Sermons ---------- */
 
   function renderSermons() {
@@ -246,7 +301,7 @@
           .filter(function (record) { return record.title; })
           .map(function (record) {
             return {
-              category: record.category.toLowerCase() === "education" ? "education" : "ministry",
+              category: record.category.toLowerCase() === "ministerial" ? "ministerial" : "announcement",
               title: record.title,
               date: record.date || "",
               excerpt: record.excerpt || "",
@@ -268,7 +323,7 @@
 
   /* ---------- News tabs ---------- */
 
-  var activeTab = "ministry";
+  var activeTab = "announcement";
 
   function renderNews() {
     var grid = $("#news-grid");
@@ -279,7 +334,7 @@
       .filter(function (item) { return item.category === activeTab; })
       .forEach(function (item) {
         var body = el("div", { class: "news-body" }, [
-          el("span", { class: "news-kicker", text: item.category === "education" ? "Education" : "Ministry" }),
+          el("span", { class: "news-kicker", text: item.category === "ministerial" ? "Ministerial" : "Announcement" }),
           el("h3", { text: item.title }),
           el("time", { datetime: item.date, text: formatDate(item.date) }),
           el("p", { text: item.excerpt })
@@ -337,7 +392,7 @@
   var newsModalLastFocused = null;
 
   function openNewsModal(item) {
-    newsModalKicker.textContent = item.category === "education" ? "Education" : "Ministry";
+    newsModalKicker.textContent = item.category === "ministerial" ? "Ministerial" : "Announcement";
     newsModalTitle.textContent = item.title || "";
     newsModalDate.setAttribute("datetime", item.date || "");
     newsModalDate.textContent = item.date ? formatDate(item.date) : "";
@@ -535,7 +590,16 @@
     var email = $("#contact-email");
     if (email) { email.textContent = contact.email || ""; email.href = "mailto:" + contact.email; }
     var phone = $("#contact-phone");
-    if (phone) { phone.textContent = contact.phone || ""; phone.href = "tel:" + String(contact.phone || "").replace(/\s/g, ""); }
+    if (phone) {
+      phone.textContent = "";
+      var phones = Array.isArray(contact.phones) ? contact.phones : (contact.phone ? [contact.phone] : []);
+      phones.filter(Boolean).forEach(function (number) {
+        phone.appendChild(el("a", {
+          href: "tel:" + String(number).replace(/\s/g, ""),
+          text: number
+        }));
+      });
+    }
     var address = $("#contact-address");
     if (address) address.textContent = contact.address || "";
 

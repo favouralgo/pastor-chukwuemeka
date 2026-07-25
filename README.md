@@ -21,9 +21,9 @@ Open `content/content.js` in any text editor:
   change the title, date, scripture and link. Save. *Or* skip this file
   entirely and manage sermons from a Google Sheet — see "Adding news &
   sermons without editing any file" below.
-- **Ministry / educational news** → same pattern inside `news`
-  (`category: "ministry"` or `"education"`), *or* skip this file entirely and
-  manage news from a Google Sheet — see below.
+- **Announcement / ministerial news** → same pattern inside `news`
+  (`category: "announcement"` or `"ministerial"`), *or* skip this file
+  entirely and manage news from a Google Sheet — see below.
 - **Gallery photos** → add a line inside `gallery`.
 - **Giving details / contact info** → edit the `giving` and `contact` sections.
 
@@ -41,7 +41,7 @@ they work independently.
 1. Create a new Google Sheet. In row 1, add these exact column headers:
    `category | title | date | excerpt | body | image | link`
 2. Fill in one row per news item:
-   - **category** — `ministry` or `education`.
+   - **category** — `announcement` or `ministerial`.
    - **title** — the headline.
    - **date** — `YYYY-MM-DD` (e.g. `2026-08-14`). Format the column as
      **Plain text** first, or Sheets may "helpfully" reformat it.
