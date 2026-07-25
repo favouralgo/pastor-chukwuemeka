@@ -450,12 +450,18 @@
     if (!grid) return;
     grid.textContent = "";
     galleryAlbums = (C.gallery || []).map(function (item) {
-      var images = (item.images || [item.src]).map(function (src) {
-        return { full: imageUrl(src, 1400), thumb: imageUrl(src, 900, 600, "fill") };
+      var albumAlt = item.alt || item.title || "Gallery album";
+      // Each entry in `images` can be a plain string ref, or a
+      // { src, alt } object for a photo-specific caption/alt text.
+      var images = (item.images || [item.src]).map(function (entry) {
+        var isObject = entry && typeof entry === "object";
+        var src = isObject ? entry.src : entry;
+        var alt = (isObject && entry.alt) || albumAlt;
+        return { full: imageUrl(src, 1400), thumb: imageUrl(src, 900, 600, "fill"), alt: alt };
       });
       return {
         title: item.title || item.alt || "Album",
-        alt: item.alt || item.title || "Gallery album",
+        alt: albumAlt,
         cover: imageUrl(item.cover || item.src || (images[0] && images[0].thumb), 900, 600, "fill"),
         images: images
       };
@@ -505,7 +511,7 @@
     var photo = album.images[lightboxPhotoIndex];
     if (!photo) return;
     lightboxImg.src = photo.full;
-    lightboxImg.alt = album.alt;
+    lightboxImg.alt = photo.alt || album.alt;
     lightboxCaption.textContent = album.title + " — " + (lightboxPhotoIndex + 1) + " of " + album.images.length;
   }
 
