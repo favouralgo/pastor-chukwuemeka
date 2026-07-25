@@ -500,7 +500,7 @@ a:hover { color: var(--primary); }
 
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 1.6rem;
 }
 .news-card {
@@ -549,7 +549,7 @@ a:hover { color: var(--primary); }
 /* Gallery */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.2rem;
 }
 .gallery-item {
@@ -558,8 +558,7 @@ a:hover { color: var(--primary); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--wash);
-  min-height: 32rem;
-  height: 32rem;
+  aspect-ratio: 3 / 4;
   padding: 0;
   display: flex;
   align-items: flex-end;
@@ -606,7 +605,7 @@ a:hover { color: var(--primary); }
 /* Giving */
 .giving-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.6rem;
 }
 .giving-card {
@@ -952,6 +951,18 @@ a:hover { color: var(--primary); }
   .field-row { grid-template-columns: 1fr; }
   .about-pillars li { grid-template-columns: 1fr; gap: 0.2rem; }
   .portrait-tag { left: 0.8rem; }
+
+  /* Narrow phones: shrink the lightbox nav buttons and give the image more
+     room, so prev/next don't sit on top of the photo itself. */
+  .lightbox { padding: 1rem 0.25rem; }
+  .lightbox img { max-width: 82vw; }
+  .lightbox button { width: 38px; height: 38px; font-size: 1.2rem; }
+  .lightbox-prev { left: 0.2rem; }
+  .lightbox-next { right: 0.2rem; }
+  .lightbox-close { top: 0.6rem; right: 0.6rem; }
+
+  .news-modal { padding: 1rem 0.6rem; }
+  .news-modal-body { padding: 1.4rem 1.2rem 1.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
